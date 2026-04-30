@@ -1,4 +1,107 @@
-﻿using System.Xml.Linq;
+// SOLID Principles
+// 1. Single Responsibility Principle (SRP)
+
+// Each class in the system has a single responsibility.
+// For example:
+// Book, Member, and Reservation classes are responsible only for holding data.
+// Repository classes such as BookRepository and MemberRepository handle data storage and retrieval from JSON files.
+// LibraryService contains business logic such as registering members, borrowing, and returning books.
+
+// 2. Open/Closed Principle (OCP)
+// The system is designed to be open for extension but closed for modification.
+// New types of users (Member, Admin) can be added by extending the User class.
+
+// 3. Liskov Substitution Principle (LSP)
+// Derived classes can replace their base classes without affecting system behavior.
+// For example:
+// The Member class inherits from User and can be used anywhere a User is expected.
+
+// 4. Interface Segregation Principle (ISP)
+// The system uses a generic interface IRepository<T> instead of large, complex interfaces.
+// Each repository implements only the methods it needs:
+// GetAll
+// GetById
+// Add
+// Update
+// Delete
+// This keeps the design clean and avoids forcing classes to implement unnecessary methods.
+
+// 5. Dependency Inversion Principle (DIP)
+// High-level modules do not depend on low-level modules; both depend on abstractions.
+// For example:
+// ReservationService depends on IRepository<T> instead of concrete repository classes.
+// This allows changing the data source (e.g., from JSON to a database) without modifying business logic.
+// This improves flexibility, testability, and scalability of the system.
+
+
+//Class diagram
+// +-------------------+
+// |       User        |
+// +-------------------+
+// | Id                |
+// | FullName          |
+// | UserName          |
+// | Role              |
+// +-------------------+
+
+//           ▲
+//           |
+// +-------------------+
+// |      Member       |
+// +-------------------+
+// | Email             |
+// | IsActive          |
+// | BorrowedBookIds   |
+// +-------------------+
+
+// +-------------------+
+// |       Book        |
+// +-------------------+
+// | Id                |
+// | Title             |
+// | Author            |
+// | Category          |
+// | ISBN              |
+// | IsAvailable       |
+// +-------------------+
+
+// +-------------------+
+// |   Reservation     |
+// +-------------------+
+// | Id                |
+// | BookId            |
+// | MemberId          |
+// | ReservedAt        |
+// +-------------------+
+
+// +------------------------+
+// |   IRepository<T>       |
+// +------------------------+
+// | GetAll()               |
+// | GetById()              |
+// | Add()                  |
+// | Update()               |
+// | Delete()               |
+// +------------------------+
+
+//         ▲
+//         |
+// +-------------------+     +-------------------+     +------------------------+
+// | BookRepository    |     | MemberRepository  |     | ReservationRepository  |
+// +-------------------+     +-------------------+     +------------------------+
+
+// +-------------------+
+// |  LibraryService   |
+// +-------------------+
+// | RegisterMember()  |
+// | AddBook()         |
+// | BorrowBook()      |
+// | ReturnBook()      |
+// +-------------------+
+
+
+
+using System.Xml.Linq;
 using Management_Library.Application.Services;
 using Management_Library.Data.Repositories;
 using Management_Library.Domain.Entities;
