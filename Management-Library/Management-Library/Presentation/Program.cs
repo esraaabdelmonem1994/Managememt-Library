@@ -34,7 +34,7 @@
 // This improves flexibility, testability, and scalability of the system.
 
 
-//Class diagram
+//Class diagram (I didn't apply all the diagram for the project)
 // +-------------------+
 // |       User        |
 // +-------------------+
@@ -94,11 +94,7 @@
 // |  LibraryService   |
 // +-------------------+
 // | RegisterMember()  |
-// | AddBook()         |
-// | BorrowBook()      |
-// | ReturnBook()      |
 // +-------------------+
-
 
 
 using System.Xml.Linq;
